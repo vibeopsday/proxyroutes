@@ -1,0 +1,34 @@
+{
+  "/api/http/routers": [
+    {"entryPoints": ["alt"], "service": "down", "rule": "Host(`alt.example.lan`)", "tls": {"options": "default"}, "status": "enabled", "using": ["alt"], "name": "alt@file", "provider": "file"},
+    {"entryPoints": ["traefik"], "service": "api@internal", "rule": "PathPrefix(`/api`)", "status": "enabled", "using": ["traefik"], "name": "api@internal", "provider": "internal"},
+    {"entryPoints": ["web"], "service": "api@internal", "rule": "Host(`traefik.example.lan`)", "status": "enabled", "using": ["web"], "name": "apiauth@file", "provider": "file"},
+    {"entryPoints": ["web"], "service": "missing", "rule": "Host(`broken.example.lan`)", "error": ["the service \"missing@file\" does not exist"], "status": "disabled", "using": ["web"], "name": "broken@file", "provider": "file"},
+    {"entryPoints": ["traefik"], "service": "dashboard@internal", "rule": "PathPrefix(`/`)", "status": "enabled", "using": ["traefik"], "name": "dashboard@internal", "provider": "internal"},
+    {"entryPoints": ["alt", "web", "websecure"], "service": "weighted", "rule": "Host(`defep.example.lan`)", "status": "enabled", "using": ["alt", "web", "websecure"], "name": "default-ep@file", "provider": "file"},
+    {"entryPoints": ["web"], "service": "down", "rule": "Host(`down.example.lan`)", "status": "enabled", "using": ["web"], "name": "down@file", "provider": "file"},
+    {"entryPoints": ["web"], "service": "photos", "rule": "Host(`a.example.lan`) || Host(\"b.example.lan\")", "status": "enabled", "using": ["web"], "name": "multi@file", "provider": "file"},
+    {"entryPoints": ["web"], "service": "photos", "rule": "PathPrefix(`/metrics`)", "status": "enabled", "using": ["web"], "name": "onlypath@file", "provider": "file"},
+    {"entryPoints": ["websecure"], "service": "photos", "rule": "Host(`tools.example.lan`) && PathPrefix(`/api`)", "tls": {"options": "default"}, "status": "enabled", "using": ["websecure"], "name": "path@file", "provider": "file"},
+    {"entryPoints": ["web"], "service": "photos", "rule": "Host(`photos.example.lan`)", "status": "enabled", "using": ["web"], "name": "photos-http@file", "provider": "file"},
+    {"entryPoints": ["websecure"], "service": "photos", "rule": "Host(`photos.example.lan`)", "tls": {"options": "default"}, "status": "enabled", "using": ["websecure"], "name": "photos@file", "provider": "file"},
+    {"entryPoints": ["tlsdef"], "service": "weighted", "rule": "Host(`defep.example.lan`)", "tls": {"options": "default"}, "status": "enabled", "using": ["tlsdef"], "name": "tlsdef-default-ep@file", "provider": "file"},
+    {"entryPoints": ["tlsdef"], "service": "down", "rule": "Host(`tlsdef.example.lan`)", "tls": {"options": "default"}, "status": "enabled", "using": ["tlsdef"], "name": "tlsdef@file", "provider": "file"},
+    {"entryPoints": ["web"], "service": "photos", "rule": "HostRegexp(`^.+\\.example\\.lan$`)", "status": "enabled", "using": ["web"], "name": "wild@file", "provider": "file"}
+  ],
+  "/api/http/services": [
+    {"status": "enabled", "name": "api@internal", "provider": "internal"},
+    {"status": "enabled", "name": "dashboard@internal", "provider": "internal"},
+    {"loadBalancer": {"servers": [{"url": "http://tr-none:81/"}]}, "status": "enabled", "name": "down@file", "provider": "file"},
+    {"status": "enabled", "name": "noop@internal", "provider": "internal"},
+    {"loadBalancer": {"servers": [{"url": "http://tr-back:8000"}]}, "status": "enabled", "name": "photos@file", "provider": "file"},
+    {"weighted": {"services": [{"name": "photos", "weight": 1}]}, "status": "enabled", "name": "weighted@file", "provider": "file"}
+  ],
+  "/api/entrypoints": [
+    {"name": "alt", "address": "127.0.0.1:8443/tcp"},
+    {"name": "tlsdef", "address": ":9443"},
+    {"name": "traefik", "address": ":8080"},
+    {"name": "web", "address": ":80"},
+    {"name": "websecure", "address": ":443"}
+  ]
+}

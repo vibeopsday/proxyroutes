@@ -1,0 +1,21 @@
+# ProxyRoutes Dashboard: docker compose up -d, then open http://<this machine>:8080
+name: proxyroutes
+services:
+  proxyroutes:
+    image: ghcr.io/vibeopsday/proxyroutes:latest   # or a fixed version, e.g. :1.9.1
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      # Reachable from your network. Only from this machine (behind a proxy): "127.0.0.1:8080:8080"
+      - "8080:8080"
+    environment:
+      # Names you open the page with, separated by commas, e.g. start.example.com. IP addresses always work.
+      ALLOWED_HOSTS: ""
+    volumes:
+      - data:/data
+volumes:
+  data:

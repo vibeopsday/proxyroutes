@@ -1,0 +1,27 @@
+{"servers": {
+  "srv0": {"listen": [":2020"], "automatic_https": {}, "routes": [
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "headers": {"request": {"set": {"Host": ["{http.reverse_proxy.upstream.hostport}"]}}}, "upstreams": [{"dial": "localhost:2019"}]}]}]}], "match": [{"method": ["GET"], "path": ["/config/apps/http"]}]},
+    {"handle": [{"handler": "static_response", "status_code": 403}]}
+  ]},
+  "srv1": {"listen": [":443"], "automatic_https": {}, "routes": [
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-back:8000"}]}]}]}], "match": [{"host": ["photos.example.lan"]}], "terminal": true},
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "vars", "root": "/srv"}, {"handler": "file_server", "hide": ["/etc/caddy/Caddyfile"]}]}]}], "match": [{"host": ["static.example.lan"]}], "terminal": true},
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-back:8000"}]}]}]}], "match": [{"host": ["tools.example.lan"], "path": ["/api*"]}], "terminal": true},
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-none:81"}]}]}]}], "match": [{"host": ["down.example.lan"]}], "terminal": true},
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "static_response", "headers": {"Location": ["https://photos.example.lan{http.request.uri}"]}, "status_code": 302}]}]}], "match": [{"host": ["old.example.lan"]}], "terminal": true},
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"encodings": {"gzip": {}}, "handler": "encode", "prefer": ["gzip"]}]}, {"group": "group11", "handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-none:81"}]}]}]}], "match": [{"path": ["/api/*"]}]}, {"group": "group11", "handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-back:8000"}]}]}]}]}]}], "match": [{"host": ["a.example.lan", "b.example.lan"]}], "terminal": true},
+    {"handle": [{"handler": "subroute", "routes": [{"group": "group13", "handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-back:8000"}]}]}]}], "match": [{"host": ["w.wild.example.lan"]}]}, {"group": "group13", "handle": [{"handler": "subroute", "routes": [{"handle": [{"abort": true, "handler": "static_response"}]}]}]}]}], "match": [{"host": ["*.wild.example.lan"]}], "terminal": true}
+  ]},
+  "srv2": {"listen": [":80"], "automatic_https": {}, "routes": [
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-back:8000"}]}]}]}], "match": [{"host": ["plain.example.lan"]}], "terminal": true}
+  ]},
+  "srv3": {"listen": [":8081"], "automatic_https": {"skip": ["ports.example.lan"]}, "routes": [
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "upstreams": [{"dial": "cad-back:8000"}]}]}]}], "match": [{"host": ["ports.example.lan"]}], "terminal": true}
+  ]},
+  "srv4": {"listen": [":8088"], "automatic_https": {}, "routes": [
+    {"handle": [{"body": "x", "handler": "static_response"}]}
+  ]},
+  "srv5": {"listen": [":8443"], "automatic_https": {}, "routes": [
+    {"handle": [{"handler": "subroute", "routes": [{"handle": [{"handler": "reverse_proxy", "transport": {"protocol": "http", "tls": {"insecure_skip_verify": true}}, "upstreams": [{"dial": "cad-back:9443"}]}]}]}], "match": [{"host": ["alt.example.lan"]}], "terminal": true}
+  ]}
+}}

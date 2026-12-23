@@ -1,0 +1,8 @@
+.env
+dist/
+/data/
+tests/
+scripts/
+docs/
+__pycache__/
+*.pyc

@@ -1,0 +1,24 @@
+name: proxyroutes
+services:
+  proxyroutes:
+    image: proxyroutes:${APP_VERSION:?APP_VERSION is missing (set by deploy.sh)}
+    restart: unless-stopped
+    init: true
+    user: "${APP_UID:?}:${APP_GID:?}"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POLL_SECONDS: ${POLL_SECONDS:-30}
+      CACHE_SECONDS: ${CACHE_SECONDS:-5}
+      SOURCE_TIMEOUT: ${SOURCE_TIMEOUT:-${OPNSENSE_TIMEOUT:-10}}
+      OPNSENSE_TIMEOUT: ${SOURCE_TIMEOUT:-${OPNSENSE_TIMEOUT:-10}}   # for a rollback to a version before 1.7.0
+      HEALTH_TIMEOUT: ${HEALTH_TIMEOUT:-3}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+    ports:
+      - "${HOST_BIND_ADDR:?}:${HOST_PORT:-8080}:8080"
+    volumes:
+      - type: bind
+        source: ${DATA_PATH:?}
+        target: /data

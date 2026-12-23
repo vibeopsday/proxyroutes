@@ -1,0 +1,42 @@
+{
+ "total": 5,
+ "rowCount": 5,
+ "current": 1,
+ "rows": [
+  {
+   "uuid": "p1",
+   "enabled": "1",
+   "FromDomain": "grafana.example.lan",
+   "FromPort": "",
+   "Description": "Grafana"
+  },
+  {
+   "uuid": "p2",
+   "enabled": "1",
+   "FromDomain": "nas.example.lan",
+   "FromPort": "8443",
+   "Description": ""
+  },
+  {
+   "uuid": "p3",
+   "enabled": "0",
+   "FromDomain": "old.example.lan",
+   "FromPort": "80",
+   "Description": "Disabled"
+  },
+  {
+   "uuid": "p4",
+   "enabled": "1",
+   "FromDomain": "*.example.lan",
+   "FromPort": "",
+   "Description": "Wildcard"
+  },
+  {
+   "uuid": "p5",
+   "enabled": "1",
+   "FromDomain": "no-handler.example.lan",
+   "FromPort": "",
+   "Description": "No handler"
+  }
+ ]
+}

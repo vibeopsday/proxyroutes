@@ -1,0 +1,5 @@
+{"total": 3, "rowCount": 3, "current": 1, "rows": [
+ {"uuid": "h1", "enabled": "1", "reverse": "p1", "subdomain": "", "ToDomain": "192.168.10.5", "ToPort": "3000"},
+ {"uuid": "h2", "enabled": "1", "reverse": "p2", "subdomain": "", "ToDomain": "nas-backend", "ToPort": ""},
+ {"uuid": "h3", "enabled": "1", "reverse": "p2", "subdomain": "s1", "ToDomain": "192.168.10.9", "ToPort": "5000"}
+]}

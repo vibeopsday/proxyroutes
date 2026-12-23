@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProxyRoutes Dashboard</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="lead">
+  <a class="brand" href="/" title="Reload the page">
+    <svg class="logo" viewBox="0 0 30 30" aria-hidden="true"><rect class="l1" x="1" y="1" width="12.5" height="12.5" rx="4"/><rect class="l2" x="16.5" y="1" width="12.5" height="12.5" rx="4"/><rect class="l3" x="1" y="16.5" width="12.5" height="12.5" rx="4"/><path d="M17.5 22.8h9m-3.6-3.8 3.8 3.8-3.8 3.8"/></svg>
+    <h1 aria-label="ProxyRoutes Dashboard"><span>Proxy<i>Routes</i></span><small><span>D</span><span>A</span><span>S</span><span>H</span><span>B</span><span>O</span><span>A</span><span>R</span><span>D</span></small></h1></a>
+  <div id="clock" aria-live="off"><b id="clock-time"></b><span id="clock-date"></span></div>
+  </div>
+  <div id="summary" role="status"></div>
+  <input id="search" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search">
+  <div class="actions">
+  <button id="btn-edit" type="button">Edit</button>
+  <button id="btn-accent" type="button" aria-label="Accent color" title="Color">◉</button>
+  <button id="btn-tv" type="button" aria-label="Full-screen mode" title="TV mode">⛶</button>
+  <button id="btn-theme" type="button" aria-label="Change theme" title="Theme">◐</button>
+  <button id="btn-settings" type="button" aria-label="Settings" title="Settings">⚙</button>
+  </div>
+</header>
+<main id="main"></main>
+<section id="hidden-panel" hidden>
+  <h2>Hidden</h2>
+  <div id="hidden-list"></div>
+</section>
+<aside id="panel" aria-label="Change" hidden></aside>
+<div id="edit-bar" role="toolbar" aria-label="Editing" hidden>
+  <span class="for-edit columns"><span>Columns</span><span id="edit-columns" class="options" role="group" aria-label="Columns"></span></span>
+  <button id="btn-add-group" class="for-edit" type="button">+ Group</button>
+  <button id="btn-preview" type="button">Preview</button>
+  <button id="btn-cancel" type="button">Cancel</button>
+</div>
+<dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p id="ask-text"></p><div id="ask-buttons" class="row"></div></dialog>
+<dialog id="settings" aria-label="Settings">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-source" aria-controls="settings-form">Source</button>
+    <button type="button" role="tab" id="tab-page" aria-controls="page-box">Page</button>
+  </div>
+  <form method="dialog" id="settings-form" role="tabpanel" aria-labelledby="tab-source">
+    <div class="panel-body">
+    <div id="settings-kinds" class="kinds" role="group" aria-label="Read the sites from"></div>
+    <div class="pair address">
+    <label class="opnsense-only">Plugin <select name="plugin"><option value="caddy">Caddy</option><option value="traefik">Traefik</option></select></label>
+    <label>URL <input name="url" required autofocus></label>
+    </div>
+    <label class="opnsense-only">Paste the contents of apikey.txt to fill in the key and secret
+      <textarea name="apikey_file" rows="2" spellcheck="false" autocomplete="off" placeholder="key=...&#10;secret=..."></textarea></label>
+    <div class="pair">
+    <label><span id="key-label"></span> <input name="api_key" autocomplete="off"></label>
+    <label><span id="secret-label"></span> <input name="api_secret" type="password" autocomplete="new-password"></label>
+    </div>
+    <label class="check"><input name="verify_tls" type="checkbox"> Verify the TLS certificate</label>
+    <p id="settings-help"></p>
+    <div id="settings-msg" role="status"></div>
+    </div>
+    <div class="row foot">
+      <button type="button" id="settings-test">Test connection</button>
+      <button type="submit" value="save" class="primary">Save</button>
+      <button type="button" id="settings-close">Close</button>
+    </div>
+  </form>
+  <section id="page-box" role="tabpanel" aria-labelledby="tab-page">
+    <div class="panel-body">
+      <div id="look-box"></div>
+      <div id="password-box"></div>
+    </div>
+    <div class="row foot"><button type="button" id="page-close">Close</button></div>
+  </section>
+</dialog>
+<span id="status" class="pill" role="status"></span>
+<script src="/app.js"></script>
+<script src="/edit.js"></script>
+<script src="/drag.js"></script>
+<script src="/tv.js"></script>
+<script src="/look.js"></script>
+<script src="/auth.js"></script>
+<script src="/settings.js"></script>
+</body>
+</html>

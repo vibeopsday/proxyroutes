@@ -1,0 +1,7 @@
+{"total": 5, "rowCount": 5, "current": 1, "rows": [
+ {"uuid": "t1", "enabled": "1", "Domain": "grafana.example.lan", "Aliases": "", "Access": "lan", "%Access": "Only the local network", "Scheme": "http", "Host": "192.168.10.5", "Port": "3000", "description": "Grafana"},
+ {"uuid": "t2", "enabled": "1", "Domain": "nas.example.lan", "Aliases": "", "Access": "public", "%Access": "Everyone on the internet", "Scheme": "https", "Host": "nas-backend", "Port": "5001", "description": ""},
+ {"uuid": "t3", "enabled": "0", "Domain": "old.example.lan", "Aliases": "", "Access": "lan", "%Access": "Only the local network", "Scheme": "http", "Host": "192.168.10.6", "Port": "80", "description": "Disabled"},
+ {"uuid": "t4", "enabled": "1", "Domain": "v6.example.lan", "Aliases": "", "Access": "lan", "%Access": "Only the local network", "Scheme": "http", "Host": "fd00::5", "Port": "8080", "description": "IPv6"},
+ {"uuid": "t5", "enabled": "1", "Domain": "bad domain/\u0000", "Aliases": "", "Access": "lan", "%Access": "Only the local network", "Scheme": "http", "Host": "192.168.10.7", "Port": "80", "description": "Invalid"}
+]}

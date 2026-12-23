@@ -1,0 +1,44 @@
+# Tests every change. A version tag (v1.2.3) also builds the image for x86-64 and ARM and publishes it to GHCR.
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.server_url == 'https://github.com'   # GitHub only
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: scripts/test.sh all
+      - run: scripts/check-rules.sh
+      - run: docker build -t proxyroutes .
+  publish:
+    if: github.server_url == 'https://github.com' && startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build and publish the image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ghcr.io/${{ github.repository }}
+          SOURCE: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          version="$(cat VERSION)"
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "the tag is not v$version, as in VERSION" >&2; exit 1; }
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --platform linux/amd64,linux/arm64 --push \
+            --label "org.opencontainers.image.source=$SOURCE" --label "org.opencontainers.image.version=$version" \
+            --label "org.opencontainers.image.licenses=MIT" -t "$IMAGE:$version" -t "$IMAGE:latest" .

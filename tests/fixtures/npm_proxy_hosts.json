@@ -1,0 +1,7 @@
+[
+  {"id": 4, "domain_names": ["*.wild.example.lan"], "forward_scheme": "http", "forward_host": "npm-back", "forward_port": 8000, "certificate_id": 0, "ssl_forced": false, "enabled": true},
+  {"id": 2, "domain_names": ["a.example.lan", "b.example.lan"], "forward_scheme": "http", "forward_host": "npm-back", "forward_port": 8000, "certificate_id": 0, "ssl_forced": false, "enabled": true},
+  {"id": 3, "domain_names": ["down.example.lan"], "forward_scheme": "http", "forward_host": "npm-none", "forward_port": 81, "certificate_id": 0, "ssl_forced": false, "enabled": true},
+  {"id": 5, "domain_names": ["off.example.lan"], "forward_scheme": "http", "forward_host": "npm-back", "forward_port": 8000, "certificate_id": 0, "ssl_forced": false, "enabled": false},
+  {"id": 1, "domain_names": ["photos.example.lan"], "forward_scheme": "http", "forward_host": "npm-back", "forward_port": 8000, "certificate_id": 1, "ssl_forced": true, "enabled": true}
+]
