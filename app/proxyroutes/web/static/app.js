@@ -151,7 +151,7 @@ function cardNode(it, index = 0) {
   const tag = arranging() || !it.available ? "div" : "a";
   const props = { class: "card" + (it.available ? "" : " unavailable") + (entered ? "" : " enter") };
   // a chosen link overrides the generated address
-  if (tag === "a") { props.href = it.custom_link || it.url; props.target = "_blank"; props.rel = "noopener"; }
+  if (tag === "a") { props.href = it.custom_link || it.url; props.target = "_blank"; props.rel = "noopener noreferrer"; }
   const st = it.available ? health[it.id] : null;
   const text = el("span", { class: "text" },
     el("span", { class: "title", title: host(it) }, title(it)),

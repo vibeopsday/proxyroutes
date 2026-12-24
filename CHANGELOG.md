@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.9.2
+- Cards now also open services that refuse visits coming from another site.
+
 ## 1.9.1
 - Security: after logging out, TV mode could show the cards again until the page was reloaded. The page now forgets them.
 

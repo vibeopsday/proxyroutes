@@ -100,6 +100,13 @@ class UiTests(unittest.TestCase):
             self.expect(self.js("return ui.pillCovers()"), [], "cards under the status")
         self.on_every_screen(check)
 
+    def test_links_do_not_tell_where_they_were_opened_from(self):
+        """Some services refuse a visit that names another site; a proxy may replace the Referrer-Policy header of the page."""
+        self.js("await ui.open(1280, 720, 'dark')")
+        rels = self.js("return [...ui.doc.querySelectorAll('a.card')].map((n) => n.rel)")
+        self.assertTrue(rels)
+        self.assertEqual(set(rels), {"noopener noreferrer"})
+
     def test_first_start(self):
         self.stores[0].save({})
         self.on_every_screen(lambda screen: self.look(screen, "first-start"))
